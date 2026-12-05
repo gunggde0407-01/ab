@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Buat Akun — Kriyative</title>
+<meta name="description" content="Daftar ke Kriyative, marketplace ekonomi sirkular yang memberi kehidupan kedua pada material yang masih layak pakai.">
+<meta name="theme-color" content="#F7F6F1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     TOKENS
+     ============================================================ */
+  :root {
+    --ivory:        #F7F6F1;
+    --white:        #FFFFFF;
+    --forest:       #244B3C;
+    --forest-deep:  #1B3A2E;
+    --sage:         #A5B5A0;
+    --charcoal:     #252923;
+    --stone:        #E8E6DE;
+    --border:       #DFDCD2;
+    --border-hover: #D3D0C4;
+    --ink-muted:    #6D7368;
+    --ink-soft:     #8A8F84;
+    --danger:       #A2442F;
+    --radius:       10px;
+    --radius-sm:    7px;
+    --ease:         cubic-bezier(.22,.61,.36,1);
+    --font: "SF Pro Text", -apple-system, BlinkMacSystemFont, "Inter",
+            "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-serif: 'Playfair Display', Georgia, serif;
+    --font-script: 'Dancing Script', cursive;
+    --safe-top:    env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-left:   env(safe-area-inset-left, 0px);
+    --safe-right:  env(safe-area-inset-right, 0px);
+  }
+
+  /* ============================================================
+     BASE
+     ============================================================ */
+  *, *::before, *::after { box-sizing: border-box; }
+  html { height: 100%; }
+  body {
+    margin: 0;
+    min-height: 100%;
+    font-family: var(--font);
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--charcoal);
+    background: var(--ivory);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection { background: rgba(36, 75, 60, .14); }
+  a { color: var(--forest); text-decoration: none; }
+
+  /* ============================================================
+     DESKTOP SHELL
+     ============================================================ */
+  .page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 52%);
+    min-height: 100vh;
+    min-height: 100dvh;
+    position: relative;
+    z-index: 1;
+  }
+  .pane--form {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: clamp(24px, 3.2vw, 44px) clamp(24px, 4.5vw, 72px) clamp(20px, 2.6vw, 32px);
+    background: var(--ivory);
+    position: relative;
+    z-index: 10;
+  }
+  .pane--form > .slideshow { display: none; }
+
+  /* Header desktop: logo kiri + tombol kanan */
+  .brand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex: none;
+  }
+  .brand-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+  .brand-logo {
+    display: block;
+    width: auto;
+    height: 42px;
+    max-width: 200px;
+    object-fit: contain;
+    object-position: left center;
+    flex: none;
+  }
+  .brand-wordmark {
+    font-family: var(--font-serif);
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -.014em;
+    color: var(--charcoal);
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  /* Tombol aksi header (Keluar / Kembali) */
+  .btn-header-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex: none;
+    padding: 8px 12px;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--forest);
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: background-color .16s var(--ease), border-color .16s var(--ease), opacity .2s var(--ease);
+  }
+  .btn-header-action:hover { background: rgba(36, 75, 60, .06); border-color: var(--border-hover); }
+  .btn-header-action:focus-visible { outline: 2px solid var(--forest); outline-offset: 3px; }
+  .btn-header-action svg { width: 16px; height: 16px; flex: none; }
+
+  .form-wrap {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 44px 0;
+  }
+  .form-inner { width: 100%; max-width: 392px; }
+  h1 {
+    margin: 0 0 12px;
+    font-family: var(--font-serif);
+    font-size: clamp(32px, 3.5vw, 42px);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -.02em;
+    color: var(--charcoal);
+  }
+  h1 em {
+    font-family: var(--font-script);
+    font-style: normal;
+    font-size: 1.25em;
+    color: var(--forest);
+    margin-left: 2px;
+  }
+  .lede {
+    margin: 0 0 34px;
+    max-width: 34ch;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--ink-muted);
+  }
+  .field { margin-bottom: 18px; }
+  .field label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: .004em;
+    color: #3B4139;
+  }
+  .input {
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--charcoal);
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: border-color .18s var(--ease), box-shadow .18s var(--ease);
+  }
+  .input::placeholder { color: #A9ADA3; }
+  .input:hover { border-color: var(--border-hover); }
+  .input:focus {
+    outline: none;
+    border-color: var(--forest);
+    box-shadow: 0 0 0 3px rgba(36, 75, 60, .12);
+  }
+  .input[aria-invalid="true"] { border-color: var(--danger); }
+  .input[aria-invalid="true"]:focus {
+    box-shadow: 0 0 0 3px rgba(162, 68, 47, .13);
+  }
+  textarea.input {
+    height: auto;
+    min-height: 76px;
+    padding: 12px 14px;
+    resize: vertical;
+    line-height: 1.5;
+  }
+  .input-shell { position: relative; }
+  .input-shell .input { padding-right: 48px; }
+  .toggle {
+    position: absolute;
+    top: 50%;
+    right: 4px;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink-muted);
+    background: transparent;
+    border: 0;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: color .16s var(--ease), background-color .16s var(--ease);
+  }
+  .toggle:hover { color: var(--forest); background: rgba(36, 75, 60, .06); }
+  .toggle:focus-visible { outline: 2px solid var(--forest); outline-offset: 1px; }
+  .toggle svg { width: 20px; height: 20px; display: block; }
+  .toggle .icon-eye-open { display: block; }
+  .toggle .icon-eye-closed { display: none; }
+  .input-shell.is-visible .toggle .icon-eye-open { display: none; }
+  .input-shell.is-visible .toggle .icon-eye-closed { display: block; }
+  .field-error {
+    margin: 7px 0 0;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: var(--danger);
+  }
+  .btn-primary {
+    width: 100%;
+    height: 50px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 0 20px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: .004em;
+    color: #F4F3EC;
+    background: var(--forest);
+    border: 0;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: background-color .2s var(--ease), transform .12s var(--ease);
+  }
+  .btn-primary:hover { background: var(--forest-deep); }
+  .btn-primary:active { transform: scale(.995); }
+  .btn-primary:focus-visible { outline: 2px solid var(--forest); outline-offset: 3px; }
+  .btn-primary[disabled] { cursor: default; opacity: .9; transform: none; }
+  .btn-primary[disabled]:hover { background: var(--forest); }
+
+  .spinner {
+    width: 15px;
+    height: 15px;
+    display: none;
+    border-radius: 50%;
+    border: 1.8px solid rgba(244, 243, 236, .32);
+    border-top-color: #F4F3EC;
+    animation: spin .7s linear infinite;
+  }
+  .btn-primary.is-loading .spinner { display: block; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .status {
+    margin: 14px 0 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--ink-muted);
+  }
+  .status:empty { display: none; }
+
+  .signup { margin: 30px 0 0; font-size: 14px; color: var(--ink-muted); }
+  .signup a { font-weight: 500; }
+  .signup a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .signup a:focus-visible { outline: 2px solid var(--forest); outline-offset: 3px; border-radius: 4px; }
+
+  .pane-foot { flex: none; }
+  .prototype-note { margin: 0; font-size: 12px; line-height: 1.5; color: var(--ink-soft); }
+  .prototype-note strong { font-weight: 600; color: var(--ink-muted); }
+
+  /* ============================================================
+     SLIDESHOW
+     ============================================================ */
+  .slideshow {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background: #E2DFD5;
+  }
+  .slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 48%;
+    opacity: 0;
+    transform: scale(1.08);
+    transition:
+      opacity 1.2s cubic-bezier(.22,.61,.36,1),
+      transform 1.4s cubic-bezier(.22,.61,.36,1),
+      filter 1.2s cubic-bezier(.22,.61,.36,1);
+    will-change: opacity, transform, filter;
+    z-index: 1;
+  }
+  .slide.is-active { opacity: 1; transform: scale(1); filter: brightness(1); z-index: 3; }
+  .slide.is-leaving { opacity: 0; transform: scale(1); filter: brightness(.6); z-index: 2; }
+  .slide.is-next { opacity: 0; transform: scale(1.08); filter: brightness(.85); z-index: 1; }
+
+  /* ============================================================
+     PANE VISUAL DESKTOP
+     ============================================================ */
+  .pane--visual {
+    position: relative;
+    overflow: hidden;
+    background: #E2DFD5;
+    isolation: isolate;
+    min-width: 0;
+  }
+  .pane--visual::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    background: linear-gradient(
+      to top,
+      rgba(20, 28, 23, .55) 0%,
+      rgba(20, 28, 23, .15) 30%,
+      rgba(20, 28, 23, 0) 50%
+    );
+  }
+  .visual-caption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 6;
+    max-width: 40ch;
+    padding: clamp(28px, 4vw, 56px);
+    color: var(--ivory);
+  }
+  .caption-title {
+    margin: 0 0 14px 0;
+    font-family: var(--font-serif);
+    font-size: clamp(26px, 2.6vw, 34px);
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -.01em;
+    text-shadow: 0 2px 10px rgba(0,0,0,.2);
+  }
+  .caption-title em {
+    font-family: var(--font-script);
+    font-style: normal;
+    font-size: 1.35em;
+    font-weight: 600;
+    color: #E3D5B3;
+    margin-left: 4px;
+    text-shadow: 0 2px 15px rgba(0,0,0,.3);
+  }
+  .caption-sub {
+    margin: 0;
+    font-size: 14px;
+    letter-spacing: .012em;
+    line-height: 1.5;
+    color: rgba(247, 246, 241, .85);
+  }
+  .pane--visual.is-empty { background: #E2DFD5; }
+  .pane--visual.is-empty::after { background: none; }
+  .pane--visual.is-empty .slideshow { display: none; }
+  .pane--visual.is-empty .visual-caption { color: var(--charcoal); }
+  .pane--visual.is-empty .caption-title em { color: var(--forest); }
+  .pane--visual.is-empty .caption-sub { color: var(--ink-muted); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .form-inner { animation: rise .62s var(--ease) both; }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: none; }
+    }
+  }
+
+  /* ============================================================
+     WIZARD STEPS
+     ============================================================ */
+  .wizard-step { display: none; }
+  .wizard-step.is-active { display: block; animation: stepFade .32s var(--ease) both; }
+  @keyframes stepFade {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  /* ============================================================
+     ACCOUNT TYPE SELECTOR
+     ============================================================ */
+  .account-type-group {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .account-type-option {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 20px 10px;
+    text-align: center;
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: border-color .18s var(--ease),
+                box-shadow .18s var(--ease),
+                background-color .18s var(--ease),
+                transform .16s var(--ease);
+  }
+  .account-type-option:hover {
+    border-color: var(--border-hover);
+    transform: translateY(-1px);
+  }
+  .account-type-option input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .account-type-option .type-icon {
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    color: var(--ink-muted);
+    transition: color .18s var(--ease);
+  }
+  .account-type-option .type-icon svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .account-type-option .type-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+  }
+  .account-type-option .type-label {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #3B4139;
+    letter-spacing: .004em;
+    display: block;
+  }
+  .account-type-option .type-sub {
+    font-size: 11px;
+    line-height: 1.3;
+    color: var(--ink-soft);
+    font-weight: 400;
+    display: block;
+  }
+  .account-type-option:has(input:checked) {
+    background: rgba(36, 75, 60, .06);
+    border-color: var(--forest);
+    box-shadow: 0 0 0 3px rgba(36, 75, 60, .10);
+  }
+  .account-type-option:has(input:checked) .type-icon { color: var(--forest); }
+  .account-type-option:has(input:focus-visible) {
+    outline: 2px solid var(--forest);
+    outline-offset: 2px;
+  }
+
+  .step-help {
+    margin: 0 0 24px;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+
+  .step-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 6px;
+  }
+
+  /* ============================================================
+     FORM SECTION VISIBILITY
+     ============================================================ */
+  .form-section { display: none; }
+  .form-section.is-active { display: block; }
+
+  /* ============================================================
+     SUCCESS PANEL
+     ============================================================ */
+  .success-panel { display: none; text-align: center; padding: 12px 0 8px; }
+  .success-panel.is-active { display: block; animation: stepFade .45s var(--ease) both; }
+  .success-icon {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 22px;
+    display: grid;
+    place-items: center;
+    background: rgba(36, 75, 60, .09);
+    border-radius: 50%;
+    color: var(--forest);
+  }
+  .success-icon svg { width: 36px; height: 36px; }
+  .success-title {
+    margin: 0 0 10px;
+    font-family: var(--font-serif);
+    font-size: clamp(26px, 3vw, 34px);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -.02em;
+    color: var(--charcoal);
+  }
+  .success-title em {
+    font-family: var(--font-script);
+    font-style: normal;
+    font-size: 1.2em;
+    color: var(--forest);
+    margin-left: 2px;
+  }
+  .success-sub {
+    margin: 0 0 26px;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ink-muted);
+  }
+  .success-card {
+    text-align: left;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 24px;
+  }
+  .success-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--stone);
+  }
+  .success-row:last-child { border-bottom: 0; }
+  .success-row .k {
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    font-weight: 500;
+    flex: none;
+  }
+  .success-row .v {
+    font-size: 13.5px;
+    color: var(--charcoal);
+    font-weight: 500;
+    text-align: right;
+    word-break: break-word;
+  }
+  .success-note {
+    margin: 0 0 24px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+
+  /* ============================================================
+     MOBILE / TABLET
+     ============================================================ */
+  @media (max-width: 1023px) {
+    .page {
+      display: block;
+      position: relative;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: 0;
+      background: var(--charcoal);
+    }
+    .pane--visual { display: none; }
+    .pane--form {
+      position: relative;
+      display: block;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: 0;
+      background: transparent;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      z-index: 1;
+    }
+    .pane--form > .slideshow {
+      display: block;
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+    }
+    .pane--form .slide {
+      position: fixed;
+      inset: 0;
+      object-position: 50% 42%;
+    }
+    .pane--form::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        rgba(20, 28, 23, .12) 0%,
+        rgba(20, 28, 23, .22) 50%,
+        rgba(20, 28, 23, .16) 100%
+      );
+    }
+
+    /* Sembunyikan header desktop di mobile */
+    .brand { display: none; }
+
+    .form-wrap {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding:
+        calc(var(--safe-top) + 100px)   /* cukup ruang untuk lingkaran logo menonjol */
+        calc(var(--safe-right) + 16px)
+        calc(var(--safe-bottom) + 28px)
+        calc(var(--safe-left) + 16px);
+    }
+
+    /* Card formulir mobile — kotak kertas dengan lingkaran logo menonjol (sesuai mockup) */
+    .form-inner {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      margin: 0;
+      padding: clamp(48px, 12vw, 56px) clamp(20px, 5vw, 28px) clamp(24px, 6vw, 32px);
+      background: #F3EDE0; /* warm paper cream seperti mockup */
+      border: 1px solid rgba(36, 75, 60, .08);
+      border-radius: 18px 18px 20px 20px;
+      box-shadow:
+        0 1px 2px rgba(20, 28, 23, .05),
+        0 12px 36px -12px rgba(20, 28, 23, .28),
+        0 4px 12px rgba(20, 28, 23, .06);
+      overflow: visible;
+    }
+    /* Aksen tipis di tepi atas card (opsional, bisa dihapus) */
+    .form-inner::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--forest) 0%, var(--sage) 55%, transparent 100%);
+      border-radius: 18px 18px 0 0;
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    /* Lingkaran logo menonjol di tengah atas card (sesuai mockup HP) */
+    .logo-emblem {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translate(-50%, -52%);
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: #E0DCD0; /* solid soft gray seperti di mockup */
+      border: 4px solid #F7F6F1;
+      box-shadow:
+        0 6px 18px rgba(20, 28, 23, .20),
+        0 0 0 1px rgba(36, 75, 60, .06);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      z-index: 5;
+    }
+    .logo-emblem img {
+      width: 58%;
+      height: 58%;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* Tombol aksi (Keluar / Kembali) di dalam card, kanan atas */
+    .btn-card-action {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--forest);
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid rgba(36, 75, 60, .18);
+      border-radius: 20px;
+      cursor: pointer;
+      transition: background-color .16s var(--ease), border-color .16s var(--ease);
+      z-index: 6;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+    .btn-card-action:hover { background: rgba(255, 255, 255, 0.95); border-color: rgba(36, 75, 60, .28); }
+    .btn-card-action:focus-visible { outline: 2px solid var(--forest); outline-offset: 2px; }
+    .btn-card-action svg { width: 14px; height: 14px; flex: none; }
+
+    h1 { font-size: clamp(25px, 6.5vw, 30px); margin-bottom: 8px; margin-top: 4px; text-align: center; }
+    h1 em { font-size: 1.15em; }
+    .lede { font-size: 13.5px; margin-bottom: 22px; max-width: 36ch; margin-left: auto; margin-right: auto; text-align: center; }
+    .field { margin-bottom: 14px; }
+    .field label { font-size: 12.5px; margin-bottom: 6px; }
+    .input { height: 46px; font-size: 16px; padding: 0 13px; }
+    textarea.input { padding: 11px 13px; }
+    .input-shell .input { padding-right: 46px; }
+    .toggle { height: 38px; width: 38px; right: 4px; }
+    .toggle svg { width: 18px; height: 18px; }
+    .btn-primary { height: 48px; font-size: 14.5px; }
+    .signup { margin-top: 18px; font-size: 13px; text-align: center; }
+    .status { font-size: 12px; }
+    .pane-foot { display: none; }
+
+    .account-type-group {
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+    .account-type-option {
+      flex-direction: row;
+      justify-content: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      text-align: left;
+    }
+    .account-type-option .type-icon { width: 26px; height: 26px; flex: none; }
+    .account-type-option .type-text { display: flex; flex-direction: column; align-items: flex-start; gap: 0; }
+    .account-type-option .type-label { font-size: 13px; }
+    .account-type-option .type-sub { font-size: 11.5px; }
+
+    /* Tampilkan logo-emblem hanya di mobile */
+    .logo-emblem { display: grid; }
+    .btn-card-action { display: inline-flex; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .form-inner { animation: panel-rise .55s var(--ease) both; }
+      @keyframes panel-rise {
+        from { opacity: 0; transform: translateY(12px); }
+        to   { opacity: 1; transform: none; }
+      }
+    }
+  }
+
+  /* Desktop: sembunyikan elemen mobile */
+  @media (min-width: 1024px) {
+    .logo-emblem { display: none; }
+    .btn-card-action { display: none; }
+  }
+
+  @media (max-width: 1023px) and (max-height: 680px) {
+    .form-wrap {
+      align-items: flex-start;
+      padding-top: calc(var(--safe-top) + 90px);
+      padding-bottom: calc(var(--safe-bottom) + 18px);
+    }
+    h1 { font-size: 24px; }
+    .lede { margin-bottom: 16px; }
+  }
+
+  @media (max-width: 1023px) and (orientation: landscape) and (max-height: 500px) {
+    .form-wrap {
+      align-items: flex-start;
+      padding-top: calc(var(--safe-top) + 72px);
+      padding-bottom: calc(var(--safe-bottom) + 14px);
+      padding-left: calc(var(--safe-left) + 20px);
+      padding-right: calc(var(--safe-right) + 20px);
+    }
+    .form-inner { max-width: 440px; padding: 40px 20px 18px; border-radius: 16px; }
+    .logo-emblem { width: 62px; height: 62px; border-width: 3px; }
+    .btn-card-action { top: 10px; right: 10px; padding: 5px 9px; font-size: 11px; }
+    h1 { font-size: 22px; margin-bottom: 6px; }
+    .lede { font-size: 12.5px; margin-bottom: 12px; }
+    .field { margin-bottom: 10px; }
+    .input { height: 42px; }
+    .btn-primary { height: 44px; }
+    .signup { margin-top: 12px; }
+    .account-type-group { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .account-type-option { flex-direction: column; justify-content: center; gap: 6px; padding: 10px 6px; text-align: center; }
+    .account-type-option .type-icon { width: 20px; height: 20px; }
+    .account-type-option .type-text { align-items: center; }
+  }
+
+  .pane--form.is-empty::before { background-color: #4B5750; }
+  .pane--form.is-empty::after  { background: rgba(20, 28, 23, .32); }
+  .pane--form.is-empty .slideshow { display: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: .001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .001ms !important;
+      scroll-behavior: auto !important;
+    }
+    .spinner { animation: spin 1.4s linear infinite !important; }
+    .slide { transition: opacity .3s linear !important; }
+  }
+</style>
+</head>
+
+<body>
+<main class="page">
+
+  <!-- ============================ PANE FORM ============================ -->
+  <section class="pane pane--form" id="form-pane" aria-labelledby="page-title">
+
+    <div class="slideshow" id="slideshow-mobile" aria-hidden="true">
+      <img class="slide" src="gambarlogin1.png" alt="">
+      <img class="slide" src="gambarlogin2.png" alt="">
+      <img class="slide" src="gambarlogin3.png" alt="">
+    </div>
+
+    <!-- Header desktop: logo kiri + tombol kanan -->
+    <div class="brand">
+      <div class="brand-left">
+        <img class="brand-logo" src="logo.webp" alt="Logo Kriyative" width="200" height="42" decoding="async">
+        <span class="brand-wordmark">Kriyative</span>
+      </div>
+      <button class="btn-header-action" type="button" id="btn-header-action">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        <span id="btn-header-label">Keluar</span>
+      </button>
+    </div>
+
+    <div class="form-wrap">
+      <div class="form-inner">
+
+        <!-- Lingkaran logo menonjol (mobile) -->
+        <div class="logo-emblem" aria-hidden="true">
+          <img src="logo.webp" alt="">
+        </div>
+
+        <!-- Tombol aksi dalam card (mobile): Keluar / Kembali -->
+        <button class="btn-card-action" type="button" id="btn-card-action">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span id="btn-card-label">Keluar</span>
+        </button>
+
+        <!-- ===================== STATE: WIZARD ===================== -->
+        <div id="register-state">
+
+          <!-- ============ STEP 1: PILIH JENIS AKUN ============ -->
+          <div class="wizard-step is-active" id="step-1">
+            <h1 id="page-title">Buat <em>Akun</em></h1>
+            <p class="lede">Pilih jenis akun yang paling sesuai dengan kebutuhan Anda.</p>
+
+            <div class="account-type-group" role="radiogroup" aria-label="Pilih jenis akun">
+              <label class="account-type-option">
+                <input type="radio" name="accountType" value="customer" checked>
+                <span class="type-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                  </svg>
+                </span>
+                <span class="type-text">
+                  <span class="type-label">Pengguna</span>
+                  <span class="type-sub">Customer</span>
+                </span>
+              </label>
+
+              <label class="account-type-option">
+                <input type="radio" name="accountType" value="company">
+                <span class="type-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 21h18"></path>
+                    <path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16"></path>
+                    <path d="M9 8h1"></path><path d="M9 12h1"></path>
+                    <path d="M9 16h1"></path><path d="M14 8h1"></path>
+                    <path d="M14 12h1"></path><path d="M14 16h1"></path>
+                  </svg>
+                </span>
+                <span class="type-text">
+                  <span class="type-label">Perusahaan</span>
+                  <span class="type-sub">Company</span>
+                </span>
+              </label>
+
+              <label class="account-type-option">
+                <input type="radio" name="accountType" value="artisan">
+                <span class="type-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                    <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+                    <path d="M2 2l7.586 7.586"></path>
+                    <circle cx="11" cy="11" r="2"></circle>
+                  </svg>
+                </span>
+                <span class="type-text">
+                  <span class="type-label">Seniman</span>
+                  <span class="type-sub">Pengrajin</span>
+                </span>
+              </label>
+            </div>
+
+            <p class="step-help">Anda dapat mengubah jenis akun kapan saja sebelum mendaftar.</p>
+
+            <button class="btn-primary" type="button" id="btn-next-step">
+              <span class="btn-label">Lanjut</span>
+            </button>
+
+            <p class="signup">Sudah punya akun? <a href="index.html">Masuk</a></p>
+          </div>
+
+          <!-- ============ STEP 2: FORM PENDAFTARAN ============ -->
+          <div class="wizard-step" id="step-2">
+            <h1>Data <em>Pendaftaran</em></h1>
+            <p class="lede" id="step2-lede">Lengkapi data diri Anda untuk membuat akun pengguna.</p>
+
+            <form id="register-form" novalidate>
+
+              <!-- ===== FORM CUSTOMER (4 fields) ===== -->
+              <div class="form-section is-active" data-type="customer">
+                <div class="field">
+                  <label for="cust-name">Nama Lengkap</label>
+                  <input class="input" id="cust-name" name="fullName" type="text" autocomplete="name" placeholder="Nama lengkap Anda">
+                  <p class="field-error" id="cust-name-error" role="alert" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="cust-phone">Nomor Telepon</label>
+                  <input class="input" id="cust-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="08xx xxxx xxxx">
+                  <p class="field-error" id="cust-phone-error" role="alert" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="cust-email">Alamat Email</label>
+                  <input class="input" id="cust-email" name="email" type="email" inputmode="email" autocomplete="email" spellcheck="false" placeholder="nama@email.com">
+                  <p class="field-error" id="cust-email-error" role="alert" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="cust-password">Kata Sandi</label>
+                  <div class="input-shell" id="cust-password-wrapper">
+                    <input class="input" id="cust-password" name="password" type="password" autocomplete="new-password" placeholder="Minimal 8 karakter">
+                    <button type="button" class="toggle" data-toggle="cust-password" aria-label="Tampilkan kata sandi">
+                      <svg class="icon-eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                      <svg class="icon-eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+                    </button>
+                  </div>
+                  <p class="field-error" id="cust-password-error" role="alert" hidden></p>
+                </div>
+              </div>
+
+              <!-- ===== FORM COMPANY (5 fields) ===== -->
+              <div class="form-section" data-type="company">
+                <div class="field">
+                  <label for="comp-company">Nama Perusahaan</label>
+                  <input class="input" id="comp-company" name="companyName" type="text" autocomplete="organization" placeholder="PT / CV / UMKM Anda">
+                  <p class="field-error" id="comp-company-error" role="alert" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="comp-address">Alamat Perusahaan</label>
+                  <textarea class="input" id="comp-address" name="companyAddress" rows="2" autocomplete="street-address" placeholder="Alamat lengkap perusahaan"></textarea>
+                  <p class="field-error" id="comp-address-error" role="alert" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="comp-email">Email Perusahaan</label>
+                  <input class="input" id="comp-email" name="companyEmail" type="email" inputmode="email" autocomplete="email" spellcheck="false" placeholder="admin@perusahaan.com">
+                  <p class="field-error" id="comp-email-error" role="alert" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="comp-phone">Nomor Telepon</label>
+                  <input class="input" id="comp-phone" name="companyPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="021 xxxx xxxx / 08xx">
+                  <p class="field-error" id="comp-phone-error" role="alert" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="comp-password">Kata Sandi</label>
+                  <div class="input-shell" id="comp-password-wrapper">
+                    <input class="input" id="comp-password" name="password" type="password" autocomplete="new-password" placeholder="Minimal 8 karakter">
+                    <button type="button" class="toggle" data-toggle="comp-password" aria-label="Tampilkan kata sandi">
+                      <svg class="icon-eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                      <svg class="icon-eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+                    </button>
+                  </div>
+                  <p class="field-error" id="comp-password-error" role="alert" hidden></p>
+                </div>
+              </div>
+
+              <!-- ===== FORM ARTISAN (7 fields) ===== -->
+              <div class="form-section" data-type="artisan">
+                <div class="field">
+                  <label for="art-name">Nama Lengkap</label>
+                  <input class="input" id="art-name" name="artistName" type="text" autocomplete="name" placeholder="Nama lengkap Anda">
+                  <p class="field-error" id="art-name-error" role="alert" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="art-brand">Nama Usaha <span style="font-weight:400;color:var(--ink-soft);font-size:12px;">(opsional)</span></label>
+                  <input class="input" id="art-brand" name="brandName" type="text" placeholder="Nama brand atau usaha Anda">
+                  <p class="field-error" id="art-brand-error" role="alert" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="art-address">Alamat</label>
+                  <textarea class="input" id="art-address" name="artistAddress" rows="2" autocomplete="street-address" placeholder="Jalan, nomor, kota, kode pos"></textarea>
+                  <p class="field-error" id="art-address-error" role="alert" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="art-phone">Nomor Telepon</label>
+                  <input class="input" id="art-phone" name="artistPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="08xx xxxx xxxx">
+                  <p class="field-error" id="art-phone-error" role="alert" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="art-email">Alamat Email</label>
+                  <input class="input" id="art-email" name="artistEmail" type="email" inputmode="email" autocomplete="email" spellcheck="false" placeholder="nama@email.com">
+                  <p class="field-error" id="art-email-error" role="alert" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="art-craft">Jenis Kerajinan / Bidang Karya</label>
+                  <textarea class="input" id="art-craft" name="craftField" rows="2" placeholder="Contoh: batik, anyaman, keramik, daur ulang plastik, dll."></textarea>
+                  <p class="field-error" id="art-craft-error" role="alert" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="art-password">Kata Sandi</label>
+                  <div class="input-shell" id="art-password-wrapper">
+                    <input class="input" id="art-password" name="password" type="password" autocomplete="new-password" placeholder="Minimal 8 karakter">
+                    <button type="button" class="toggle" data-toggle="art-password" aria-label="Tampilkan kata sandi">
+                      <svg class="icon-eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                      <svg class="icon-eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+                    </button>
+                  </div>
+                  <p class="field-error" id="art-password-error" role="alert" hidden></p>
+                </div>
+              </div>
+
+              <div class="step-actions">
+                <button class="btn-primary" type="submit" id="submit-btn">
+                  <span class="btn-label">Daftar Sekarang</span>
+                  <span class="spinner" aria-hidden="true"></span>
+                </button>
+              </div>
+
+              <p class="status" id="form-status" role="status" aria-live="polite"></p>
+            </form>
+
+            <p class="signup">Sudah punya akun? <a href="index.html">Masuk</a></p>
+          </div>
+
+        </div>
+
+        <!-- ===================== STATE: SUCCESS ===================== -->
+        <div class="success-panel" id="success-panel">
+          <div class="success-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+          </div>
+          <h2 class="success-title">Selamat! <em>Akun Berhasil</em> Dibuat</h2>
+          <p class="success-sub">Terima kasih telah bergabung dengan Kriyative. Berikut ringkasan akun Anda:</p>
+
+          <div class="success-card">
+            <div class="success-row">
+              <span class="k">Jenis Akun</span>
+              <span class="v" id="success-type">—</span>
+            </div>
+            <div class="success-row">
+              <span class="k">Nama</span>
+              <span class="v" id="success-name">—</span>
+            </div>
+            <div class="success-row">
+              <span class="k">Email</span>
+              <span class="v" id="success-email">—</span>
+            </div>
+          </div>
+
+          <p class="success-note">Ini adalah simulasi prototipe. Data akun tidak benar-benar tersimpan di database.</p>
+
+          <a href="index.html" class="btn-primary" id="go-to-login" style="text-decoration:none;">
+            <span class="btn-label">Masuk ke Akun</span>
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ============================ PANE VISUAL DESKTOP ============================ -->
+  <section class="pane pane--visual" id="visual-pane" aria-label="Kriya Kriyative">
+
+    <div class="slideshow" id="slideshow-desktop" aria-hidden="true">
+      <img class="slide" src="gambarlogin1.png" alt="">
+      <img class="slide" src="gambarlogin2.png" alt="">
+      <img class="slide" src="gambarlogin3.png" alt="">
+    </div>
+
+    <div class="visual-caption">
+      <p class="caption-title">Dari terbuang menjadi <em>Peluang</em></p>
+      <p class="caption-sub">Upcycled, Upscaled, Uniquely Yours</p>
+    </div>
+  </section>
+
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ============================================================
+     SLIDESHOW
+     ============================================================ */
+  var SLIDE_INTERVAL = 5500;
+  var TRANSITION_MS  = 1400;
+
+  function initSlideshow(root) {
+    if (!root) return null;
+    var slides = Array.prototype.slice.call(root.querySelectorAll('.slide'));
+    if (slides.length < 2) return null;
+
+    var current = 0;
+    var timer   = null;
+    var locked  = false;
+
+    slides.forEach(function (slide, i) {
+      slide.classList.remove('is-active', 'is-leaving', 'is-next');
+      if (i === 0) {
+        slide.classList.add('is-active');
+      } else {
+        slide.classList.add('is-next');
+      }
+    });
+
+    function goTo(nextIndex) {
+      if (locked || nextIndex === current) return;
+      locked = true;
+
+      var prevSlide = slides[current];
+      var nextSlide = slides[nextIndex];
+
+      nextSlide.classList.remove('is-leaving', 'is-active');
+      nextSlide.classList.add('is-next');
+      void nextSlide.offsetWidth;
+
+      prevSlide.classList.remove('is-active');
+      prevSlide.classList.add('is-leaving');
+
+      nextSlide.classList.remove('is-next');
+      nextSlide.classList.add('is-active');
+
+      current = nextIndex;
+
+      window.setTimeout(function () {
+        prevSlide.classList.remove('is-leaving');
+        prevSlide.classList.add('is-next');
+        void prevSlide.offsetWidth;
+        locked = false;
+      }, TRANSITION_MS);
+    }
+
+    function next() {
+      goTo((current + 1) % slides.length);
+    }
+
+    function start() {
+      stop();
+      timer = window.setInterval(next, SLIDE_INTERVAL);
+    }
+
+    function stop() {
+      if (timer) {
+        window.clearInterval(timer);
+        timer = null;
+      }
+    }
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) { stop(); } else { start(); }
+    });
+
+    start();
+    return { start: start, stop: stop, goTo: goTo };
+  }
+
+  initSlideshow(document.getElementById('slideshow-desktop'));
+  initSlideshow(document.getElementById('slideshow-mobile'));
+
+  /* ============================================================
+     CEK GAMBAR FALLBACK
+     ============================================================ */
+  (function checkImages() {
+    var sources = ['gambarlogin1.png', 'gambarlogin2.png', 'gambarlogin3.png'];
+    var failed = 0;
+    var formPane = document.getElementById('form-pane');
+    var visualPane = document.getElementById('visual-pane');
+
+    sources.forEach(function (src) {
+      var probe = new Image();
+      probe.onerror = function () {
+        failed += 1;
+        if (failed === sources.length) {
+          if (formPane) formPane.classList.add('is-empty');
+          if (visualPane) visualPane.classList.add('is-empty');
+        }
+      };
+      probe.src = src;
+    });
+  })();
+
+  /* ============================================================
+     WIZARD: STEP 1 ↔ STEP 2
+     ============================================================ */
+  var step1 = document.getElementById('step-1');
+  var step2 = document.getElementById('step-2');
+  var btnNext = document.getElementById('btn-next-step');
+  var step2Lede = document.getElementById('step2-lede');
+
+  // Tombol aksi header (desktop) & card (mobile)
+  var btnHeaderAction = document.getElementById('btn-header-action');
+  var btnHeaderLabel = document.getElementById('btn-header-label');
+  var btnCardAction = document.getElementById('btn-card-action');
+  var btnCardLabel = document.getElementById('btn-card-label');
+
+  var currentType = 'customer';
+  var currentStep = 1;
+
+  var typeLedeMap = {
+    customer: 'Lengkapi data diri Anda untuk membuat akun pengguna.',
+    company: 'Lengkapi data perusahaan untuk membuat akun perusahaan.',
+    artisan: 'Lengkapi data diri dan bidang kerajinan Anda untuk membuat akun seniman.'
+  };
+
+  function getSelectedType() {
+    var checked = document.querySelector('input[name="accountType"]:checked');
+    return checked ? checked.value : 'customer';
+  }
+
+  function updateHeaderAction() {
+    // Step 1 => Keluar (menuju index.html)
+    // Step 2 => Kembali (kembali ke pemilihan jenis akun)
+    var isStep1 = currentStep === 1;
+    var label = isStep1 ? 'Keluar' : 'Kembali';
+    if (btnHeaderLabel) btnHeaderLabel.textContent = label;
+    if (btnCardLabel) btnCardLabel.textContent = label;
+  }
+
+  function showStep(step) {
+    var isStep1 = step === 1;
+    currentStep = step;
+
+    step1.classList.toggle('is-active', isStep1);
+    step2.classList.toggle('is-active', !isStep1);
+
+    if (!isStep1) {
+      currentType = getSelectedType();
+      step2Lede.textContent = typeLedeMap[currentType] || typeLedeMap.customer;
+      switchForm(currentType);
+    }
+
+    updateHeaderAction();
+
+    if (window.innerWidth < 1024) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+
+  function handleActionClick() {
+    if (currentStep === 1) {
+      // Keluar ke halaman login
+      window.location.href = 'index.html';
+    } else {
+      // Kembali ke pemilihan jenis akun
+      showStep(1);
+    }
+  }
+
+  btnNext.addEventListener('click', function () {
+    showStep(2);
+  });
+
+  btnHeaderAction.addEventListener('click', handleActionClick);
+  btnCardAction.addEventListener('click', handleActionClick);
+
+  updateHeaderAction();
+
+  /* ============================================================
+     SWITCH FORM SECTION (CUSTOMER / COMPANY / ARTISAN)
+     ============================================================ */
+  var formSections = document.querySelectorAll('.form-section');
+
+  function switchForm(type) {
+    currentType = type;
+    formSections.forEach(function (section) {
+      section.classList.toggle('is-active', section.getAttribute('data-type') === type);
+    });
+    formSections.forEach(function (section) {
+      if (section.getAttribute('data-type') !== type) {
+        section.querySelectorAll('.field-error').forEach(function (el) {
+          el.textContent = '';
+          el.hidden = true;
+        });
+        section.querySelectorAll('.input').forEach(function (el) {
+          el.removeAttribute('aria-invalid');
+        });
+      }
+    });
+  }
+
+  /* ============================================================
+     TOGGLE PASSWORD
+     ============================================================ */
+  document.querySelectorAll('.toggle[data-toggle]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var inputId = btn.getAttribute('data-toggle');
+      var input = document.getElementById(inputId);
+      if (!input) return;
+      var wrapper = input.closest('.input-shell');
+      var isHidden = input.type === 'password';
+      input.type = isHidden ? 'text' : 'password';
+      if (wrapper) wrapper.classList.toggle('is-visible', isHidden);
+      btn.setAttribute('aria-label', isHidden ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
+    });
+  });
+
+  /* ============================================================
+     VALIDATION HELPERS
+     ============================================================ */
+  var EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/;
+  var PHONE_PATTERN = /^[0-9+\-\s()]{8,20}$/;
+
+  function showError(input, errorEl, message) {
+    if (errorEl) {
+      errorEl.textContent = message;
+      errorEl.hidden = false;
+    }
+    if (input) input.setAttribute('aria-invalid', 'true');
+  }
+
+  function clearError(input, errorEl) {
+    if (errorEl) {
+      errorEl.textContent = '';
+      errorEl.hidden = true;
+    }
+    if (input) input.removeAttribute('aria-invalid');
+  }
+
+  function validateSection(type) {
+    var isValid = true;
+    var section = document.querySelector('.form-section[data-type="' + type + '"]');
+    if (!section) return true;
+
+    section.querySelectorAll('.input').forEach(function (input) {
+      clearError(input, document.getElementById(input.id + '-error'));
+    });
+
+    var requiredFields = [];
+    var emailField = null;
+    var phoneField = null;
+    var passwordField = null;
+
+    if (type === 'customer') {
+      requiredFields = ['cust-name', 'cust-phone', 'cust-email'];
+      emailField = document.getElementById('cust-email');
+      phoneField = document.getElementById('cust-phone');
+      passwordField = document.getElementById('cust-password');
+    } else if (type === 'company') {
+      requiredFields = ['comp-company', 'comp-address', 'comp-email', 'comp-phone'];
+      emailField = document.getElementById('comp-email');
+      phoneField = document.getElementById('comp-phone');
+      passwordField = document.getElementById('comp-password');
+    } else if (type === 'artisan') {
+      // art-brand opsional
+      requiredFields = ['art-name', 'art-address', 'art-phone', 'art-email', 'art-craft'];
+      emailField = document.getElementById('art-email');
+      phoneField = document.getElementById('art-phone');
+      passwordField = document.getElementById('art-password');
+    }
+
+    requiredFields.forEach(function (id) {
+      var input = document.getElementById(id);
+      if (!input) return;
+      var val = input.value.trim();
+      if (!val) {
+        var label = document.querySelector('label[for="' + id + '"]');
+        var name = label ? label.textContent.replace('*', '').replace('(opsional)', '').trim() : 'Kolom';
+        showError(input, document.getElementById(id + '-error'), 'Silakan isi ' + name.toLowerCase() + '.');
+        isValid = false;
+      }
+    });
+
+    if (emailField && emailField.value.trim()) {
+      if (!EMAIL_PATTERN.test(emailField.value.trim())) {
+        showError(emailField, document.getElementById(emailField.id + '-error'), 'Masukkan alamat email yang valid, contoh: nama@email.com.');
+        isValid = false;
+      }
+    }
+
+    if (phoneField && phoneField.value.trim()) {
+      if (!PHONE_PATTERN.test(phoneField.value.trim())) {
+        showError(phoneField, document.getElementById(phoneField.id + '-error'), 'Masukkan nomor telepon yang valid (8–20 digit/karakter).');
+        isValid = false;
+      }
+    }
+
+    if (passwordField) {
+      var pw = passwordField.value;
+      if (!pw) {
+        showError(passwordField, document.getElementById(passwordField.id + '-error'), 'Silakan masukkan kata sandi.');
+        isValid = false;
+      } else if (pw.length < 8) {
+        showError(passwordField, document.getElementById(passwordField.id + '-error'), 'Kata sandi minimal 8 karakter.');
+        isValid = false;
+      }
+    }
+
+    return isValid;
+  }
+
+  /* ============================================================
+     FORM SUBMIT
+     ============================================================ */
+  var form = document.getElementById('register-form');
+  var submitBtn = document.getElementById('submit-btn');
+  var btnLabel = submitBtn.querySelector('.btn-label');
+  var spinner = submitBtn.querySelector('.spinner');
+  var statusEl = document.getElementById('form-status');
+  var isSubmitting = false;
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    if (isSubmitting) return;
+
+    statusEl.textContent = '';
+
+    if (!validateSection(currentType)) {
+      var firstInvalid = document.querySelector('.form-section.is-active .input[aria-invalid="true"]');
+      if (firstInvalid) firstInvalid.focus();
+      return;
+    }
+
+    var data = {};
+    var type = currentType;
+    data.type = type;
+
+    if (type === 'customer') {
+      data.name = document.getElementById('cust-name').value.trim();
+      data.email = document.getElementById('cust-email').value.trim();
+    } else if (type === 'company') {
+      data.name = document.getElementById('comp-company').value.trim();
+      data.email = document.getElementById('comp-email').value.trim();
+    } else if (type === 'artisan') {
+      data.name = document.getElementById('art-name').value.trim();
+      data.email = document.getElementById('art-email').value.trim();
+    }
+
+    isSubmitting = true;
+    submitBtn.disabled = true;
+    submitBtn.classList.add('is-loading');
+    submitBtn.setAttribute('aria-busy', 'true');
+    btnLabel.textContent = 'Memproses…';
+    if (spinner) spinner.style.display = 'block';
+
+    setTimeout(function () {
+      isSubmitting = false;
+      submitBtn.disabled = false;
+      submitBtn.classList.remove('is-loading');
+      submitBtn.removeAttribute('aria-busy');
+      btnLabel.textContent = 'Daftar Sekarang';
+      if (spinner) spinner.style.display = '';
+
+      document.getElementById('register-state').style.display = 'none';
+      var successPanel = document.getElementById('success-panel');
+      successPanel.classList.add('is-active');
+
+      // Sembunyikan tombol aksi saat sukses
+      if (btnHeaderAction) btnHeaderAction.style.display = 'none';
+      if (btnCardAction) btnCardAction.style.display = 'none';
+
+      var typeLabel = { customer: 'Pengguna (Customer)', company: 'Perusahaan (Company)', artisan: 'Seniman / Pengrajin' };
+      document.getElementById('success-type').textContent = typeLabel[type] || type;
+      document.getElementById('success-name').textContent = data.name || '—';
+      document.getElementById('success-email').textContent = data.email || '—';
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }, 1400);
+  });
+
+})();
+</script>
+</body>
+</html>

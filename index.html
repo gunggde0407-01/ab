@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Masuk — Kriyative</title>
+<meta name="description" content="Masuk ke Kriyative, marketplace ekonomi sirkular yang memberi kehidupan kedua pada material yang masih layak pakai.">
+<meta name="theme-color" content="#F7F6F1">
+<!-- Memuat Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     TOKENS
+     ============================================================ */
+  :root {
+    --ivory:        #F7F6F1;
+    --white:        #FFFFFF;
+    --forest:       #244B3C;
+    --forest-deep:  #1B3A2E;
+    --sage:         #A5B5A0;
+    --charcoal:     #252923;
+    --stone:        #E8E6DE;
+
+    --border:       #DFDCD2;
+    --border-hover: #D3D0C4;
+    --ink-muted:    #6D7368;
+    --ink-soft:     #8A8F84;
+    --danger:       #A2442F;
+
+    --radius:       10px;
+    --radius-sm:    7px;
+    --ease:         cubic-bezier(.22,.61,.36,1);
+
+    --font: "SF Pro Text", -apple-system, BlinkMacSystemFont, "Inter",
+            "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    
+    --font-serif: 'Playfair Display', Georgia, serif;
+    --font-script: 'Dancing Script', cursive;
+
+    --safe-top:    env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-left:   env(safe-area-inset-left, 0px);
+    --safe-right:  env(safe-area-inset-right, 0px);
+
+    --asset-logo: "logo.webp";
+  }
+
+  /* ============================================================
+     BASE
+     ============================================================ */
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { height: 100%; }
+
+  body {
+    margin: 0;
+    min-height: 100%;
+    font-family: var(--font);
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--charcoal);
+    background: var(--ivory);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection { background: rgba(36, 75, 60, .14); }
+
+  a { color: var(--forest); text-decoration: none; }
+
+  /* ============================================================
+     DESKTOP SHELL
+     ============================================================ */
+  .page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 52%);
+    min-height: 100vh;
+    min-height: 100dvh;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ---------- KIRI: form ---------- */
+  .pane--form {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: clamp(24px, 3.2vw, 44px) clamp(24px, 4.5vw, 72px) clamp(20px, 2.6vw, 32px);
+    background: var(--ivory);
+    position: relative;
+    z-index: 10;
+  }
+
+  .pane--form > .slideshow { display: none; }
+
+  /* Brand diperbesar */
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: none;
+  }
+
+  .brand-logo {
+    display: block;
+    width: auto;
+    height: 42px;
+    max-width: 200px;
+    object-fit: contain;
+    object-position: left center;
+    flex: none;
+  }
+
+  .brand-wordmark {
+    font-family: var(--font-serif);
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -.014em;
+    color: var(--charcoal);
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  /* Kolom form */
+  .form-wrap {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 44px 0;
+  }
+
+  .form-inner { width: 100%; max-width: 392px; }
+
+  h1 {
+    margin: 0 0 12px;
+    font-family: var(--font-serif);
+    font-size: clamp(32px, 3.5vw, 42px);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -.02em;
+    color: var(--charcoal);
+  }
+
+  h1 em {
+    font-family: var(--font-script);
+    font-style: normal;
+    font-size: 1.25em;
+    color: var(--forest);
+    margin-left: 2px;
+  }
+
+  .lede {
+    margin: 0 0 34px;
+    max-width: 34ch;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--ink-muted);
+  }
+
+  /* ---------- Field ---------- */
+  .field { margin-bottom: 18px; }
+
+  .field label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: .004em;
+    color: #3B4139;
+  }
+
+  .input {
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--charcoal);
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: border-color .18s var(--ease),
+                box-shadow .18s var(--ease);
+  }
+
+  .input::placeholder { color: #A9ADA3; }
+  .input:hover { border-color: var(--border-hover); }
+
+  .input:focus {
+    outline: none;
+    border-color: var(--forest);
+    box-shadow: 0 0 0 3px rgba(36, 75, 60, .12);
+  }
+
+  .input[aria-invalid="true"] { border-color: var(--danger); }
+  .input[aria-invalid="true"]:focus {
+    box-shadow: 0 0 0 3px rgba(162, 68, 47, .13);
+  }
+
+  /* Password */
+  .input-shell { position: relative; }
+  .input-shell .input { padding-right: 48px; } /* Ruang untuk ikon mata */
+
+  .toggle {
+    position: absolute;
+    top: 50%;
+    right: 4px;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink-muted);
+    background: transparent;
+    border: 0;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: color .16s var(--ease), background-color .16s var(--ease);
+  }
+
+  .toggle:hover {
+    color: var(--forest);
+    background: rgba(36, 75, 60, .06);
+  }
+
+  .toggle:focus-visible {
+    outline: 2px solid var(--forest);
+    outline-offset: 1px;
+  }
+
+  /* SVG Ikon Mata */
+  .toggle svg {
+    width: 20px;
+    height: 20px;
+    display: block;
+  }
+  
+  /* Sembunyikan ikon mata terbuka secara default, dan sebaliknya */
+  .toggle .icon-eye-open { display: block; }
+  .toggle .icon-eye-closed { display: none; }
+
+  /* Ketika input bertipe text (password terlihat), tampilkan ikon mata dicoret */
+  .input-shell.is-visible .toggle .icon-eye-open { display: none; }
+  .input-shell.is-visible .toggle .icon-eye-closed { display: block; }
+
+  .field-error {
+    margin: 7px 0 0;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: var(--danger);
+  }
+
+  /* Row Remember / Forgot */
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 4px 0 22px;
+  }
+
+  .checkbox {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .checkbox input {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+    transform: translateY(-50%);
+  }
+
+  .checkbox-box {
+    width: 18px;
+    height: 18px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--border-hover);
+    border-radius: 5px;
+    background: var(--white);
+    color: var(--ivory);
+    transition: background-color .16s var(--ease),
+                border-color .16s var(--ease);
+  }
+
+  .checkbox-box svg {
+    width: 12px;
+    height: 12px;
+    opacity: 0;
+    transition: opacity .14s var(--ease);
+  }
+
+  .checkbox:hover .checkbox-box { border-color: #C2BFB2; }
+
+  .checkbox input:checked + .checkbox-box {
+    background: var(--forest);
+    border-color: var(--forest);
+  }
+
+  .checkbox input:checked + .checkbox-box svg { opacity: 1; }
+
+  .checkbox input:focus-visible + .checkbox-box {
+    outline: 2px solid var(--forest);
+    outline-offset: 2px;
+  }
+
+  .checkbox-label { font-size: 13.5px; color: #4A5046; }
+
+  .link {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--forest);
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+
+  .link:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .link:focus-visible { outline: 2px solid var(--forest); outline-offset: 3px; }
+
+  /* Tombol Utama */
+  .btn-primary {
+    width: 100%;
+    height: 50px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 0 20px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: .004em;
+    color: #F4F3EC;
+    background: var(--forest);
+    border: 0;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: background-color .2s var(--ease),
+                transform .12s var(--ease);
+  }
+
+  .btn-primary:hover { background: var(--forest-deep); }
+  .btn-primary:active { transform: scale(.995); }
+  .btn-primary:focus-visible { outline: 2px solid var(--forest); outline-offset: 3px; }
+
+  .btn-primary[disabled] { cursor: default; opacity: .9; transform: none; }
+  .btn-primary[disabled]:hover { background: var(--forest); }
+
+  .spinner {
+    width: 15px;
+    height: 15px;
+    display: none;
+    border-radius: 50%;
+    border: 1.8px solid rgba(244, 243, 236, .32);
+    border-top-color: #F4F3EC;
+    animation: spin .7s linear infinite;
+  }
+
+  .btn-primary.is-loading .spinner { display: block; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Pesan sekunder */
+  .status {
+    margin: 14px 0 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--ink-muted);
+  }
+  .status:empty { display: none; }
+
+  .signup { margin: 30px 0 0; font-size: 14px; color: var(--ink-muted); }
+  .signup a { font-weight: 500; }
+  .signup a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .signup a:focus-visible { outline: 2px solid var(--forest); outline-offset: 3px; border-radius: 4px; }
+
+  .pane-foot { flex: none; }
+  .prototype-note { margin: 0; font-size: 12px; line-height: 1.5; color: var(--ink-soft); }
+  .prototype-note strong { font-weight: 600; color: var(--ink-muted); }
+
+  /* ============================================================
+     SLIDESHOW
+     ============================================================ */
+  .slideshow {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background: #E2DFD5;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 48%;
+    opacity: 0;
+    transform: scale(1.08);
+    transition:
+      opacity 1.2s cubic-bezier(.22,.61,.36,1),
+      transform 1.4s cubic-bezier(.22,.61,.36,1),
+      filter 1.2s cubic-bezier(.22,.61,.36,1);
+    will-change: opacity, transform, filter;
+    z-index: 1;
+  }
+
+  .slide.is-active {
+    opacity: 1;
+    transform: scale(1);
+    filter: brightness(1);
+    z-index: 3;
+  }
+
+  .slide.is-leaving {
+    opacity: 0;
+    transform: scale(1);
+    filter: brightness(.6);
+    z-index: 2;
+  }
+
+  .slide.is-next {
+    opacity: 0;
+    transform: scale(1.08);
+    filter: brightness(.85);
+    z-index: 1;
+  }
+
+  /* ============================================================
+     PANE VISUAL DESKTOP
+     ============================================================ */
+  .pane--visual {
+    position: relative;
+    overflow: hidden;
+    background: #E2DFD5;
+    isolation: isolate;
+    min-width: 0;
+  }
+
+  .pane--visual::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    background: linear-gradient(
+      to top,
+      rgba(20, 28, 23, .55) 0%,
+      rgba(20, 28, 23, .15) 30%,
+      rgba(20, 28, 23, 0) 50%
+    );
+  }
+
+  .visual-caption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 6;
+    max-width: 40ch;
+    padding: clamp(28px, 4vw, 56px);
+    color: var(--ivory);
+  }
+
+  .caption-title {
+    margin: 0 0 14px 0;
+    font-family: var(--font-serif);
+    font-size: clamp(26px, 2.6vw, 34px);
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -.01em;
+    text-shadow: 0 2px 10px rgba(0,0,0,.2);
+  }
+
+  .caption-title em {
+    font-family: var(--font-script);
+    font-style: normal;
+    font-size: 1.35em;
+    font-weight: 600;
+    color: #E3D5B3;
+    margin-left: 4px;
+    text-shadow: 0 2px 15px rgba(0,0,0,.3);
+  }
+
+  .caption-sub {
+    margin: 0;
+    font-size: 14px;
+    letter-spacing: .012em;
+    line-height: 1.5;
+    color: rgba(247, 246, 241, .85);
+  }
+
+  /* Fallback */
+  .pane--visual.is-empty { background: #E2DFD5; }
+  .pane--visual.is-empty::after { background: none; }
+  .pane--visual.is-empty .slideshow { display: none; }
+  .pane--visual.is-empty .visual-caption { color: var(--charcoal); }
+  .pane--visual.is-empty .caption-title em { color: var(--forest); }
+  .pane--visual.is-empty .caption-sub { color: var(--ink-muted); }
+
+  /* MOTION DESKTOP */
+  @media (prefers-reduced-motion: no-preference) {
+    .form-inner { animation: rise .62s var(--ease) both; }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: none; }
+    }
+  }
+
+  /* ============================================================
+     MOBILE / TABLET
+     ============================================================ */
+  @media (max-width: 1023px) {
+    .page {
+      display: block;
+      position: relative;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: 0;
+      background: var(--charcoal);
+    }
+
+    .pane--visual { display: none; }
+
+    .pane--form {
+      position: relative;
+      display: block;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: 0;
+      background: transparent;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      z-index: 1;
+    }
+
+    .pane--form > .slideshow {
+      display: block;
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .pane--form .slide {
+      position: fixed;
+      inset: 0;
+      object-position: 50% 42%;
+    }
+
+    .pane--form::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        rgba(20, 28, 23, .12) 0%,
+        rgba(20, 28, 23, .22) 50%,
+        rgba(20, 28, 23, .16) 100%
+      );
+    }
+
+    .form-wrap {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding:
+        calc(var(--safe-top) + 28px)
+        calc(var(--safe-right) + 28px)
+        calc(var(--safe-bottom) + 28px)
+        calc(var(--safe-left) + 28px);
+    }
+
+    .form-inner {
+      width: 100%;
+      max-width: 340px;
+      margin: 0;
+      padding: clamp(20px, 5.5vw, 26px) clamp(18px, 4.8vw, 24px);
+      background: rgba(247, 246, 241, .72);
+      border: 1px solid rgba(255, 255, 255, .42);
+      border-radius: 14px;
+      box-shadow:
+        0 1px 2px rgba(20, 28, 23, .06),
+        0 12px 32px -12px rgba(20, 28, 23, .28);
+      backdrop-filter: blur(14px) saturate(115%);
+      -webkit-backdrop-filter: blur(14px) saturate(115%);
+    }
+
+    /* Penyesuaian Brand Mobile */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .brand-logo { height: 32px; max-width: 140px; }
+    .brand-wordmark { font-size: 20px; }
+
+    h1 {
+      font-size: clamp(26px, 6vw, 30px);
+      margin-bottom: 7px;
+    }
+    
+    h1 em {
+      font-size: 1.15em;
+    }
+
+    .lede {
+      font-size: 13.5px;
+      margin-bottom: 20px;
+      max-width: 34ch;
+    }
+
+    .field { margin-bottom: 13px; }
+    .field label { font-size: 12.5px; margin-bottom: 6px; }
+    .input { height: 44px; font-size: 16px; padding: 0 12px; }
+    .input-shell .input { padding-right: 44px; }
+    .toggle { height: 36px; width: 36px; right: 4px; }
+    .toggle svg { width: 18px; height: 18px; }
+    
+    .row { margin: 2px 0 16px; gap: 12px; }
+    .checkbox-label { font-size: 12.5px; }
+    .checkbox-box { width: 17px; height: 17px; }
+    .link { font-size: 12.5px; }
+    .btn-primary { height: 46px; font-size: 14.5px; }
+    .signup { margin-top: 18px; font-size: 13px; }
+    .status { font-size: 12px; }
+    .pane-foot { display: none; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .form-inner { animation: panel-rise .55s var(--ease) both; }
+      @keyframes panel-rise {
+        from { opacity: 0; transform: translateY(12px); }
+        to   { opacity: 1; transform: none; }
+      }
+    }
+  }
+
+  @media (max-width: 1023px) and (max-height: 680px) {
+    .form-wrap {
+      align-items: flex-start;
+      padding-top: calc(var(--safe-top) + 18px);
+      padding-bottom: calc(var(--safe-bottom) + 18px);
+    }
+    .form-inner { margin-top: 0; margin-bottom: 0; }
+    h1 { font-size: 24px; }
+    .lede { margin-bottom: 16px; }
+  }
+
+  @media (max-width: 1023px) and (orientation: landscape) and (max-height: 500px) {
+    .form-wrap {
+      align-items: flex-start;
+      padding-top: calc(var(--safe-top) + 14px);
+      padding-bottom: calc(var(--safe-bottom) + 14px);
+      padding-left: calc(var(--safe-left) + 24px);
+      padding-right: calc(var(--safe-right) + 24px);
+    }
+    .form-inner { max-width: 380px; padding: 16px 20px; border-radius: 12px; }
+    .brand { margin-bottom: 12px; }
+    .brand-logo { height: 28px; max-width: 120px; }
+    .brand-wordmark { font-size: 18px; }
+    h1 { font-size: 22px; margin-bottom: 6px; }
+    .lede { font-size: 12.5px; margin-bottom: 12px; }
+    .field { margin-bottom: 10px; }
+    .input { height: 42px; }
+    .row { margin-bottom: 12px; }
+    .btn-primary { height: 44px; }
+    .signup { margin-top: 12px; }
+  }
+
+  /* ============================================================
+     FALLBACK GAMBAR
+     ============================================================ */
+  .pane--form.is-empty::before { background-color: #4B5750; }
+  .pane--form.is-empty::after  { background: rgba(20, 28, 23, .32); }
+  .pane--form.is-empty .slideshow { display: none; }
+
+  @supports not ((backdrop-filter: blur(2px)) or (-webkit-backdrop-filter: blur(2px))) {
+    @media (max-width: 1023px) {
+      .form-inner { background: rgba(247, 246, 241, .94); }
+    }
+  }
+
+  /* ============================================================
+     REDUCED MOTION
+     ============================================================ */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: .001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .001ms !important;
+      scroll-behavior: auto !important;
+    }
+    .spinner { animation: spin 1.4s linear infinite !important; }
+    .slide { transition: opacity .3s linear !important; }
+  }
+</style>
+</head>
+
+<body>
+<main class="page">
+
+  <!-- ============================ PANE FORM ============================ -->
+  <section class="pane pane--form" id="form-pane" aria-labelledby="page-title">
+
+    <div class="slideshow" id="slideshow-mobile" aria-hidden="true">
+      <img class="slide" src="gambarlogin1.png" alt="">
+      <img class="slide" src="gambarlogin2.png" alt="">
+      <img class="slide" src="gambarlogin3.png" alt="">
+    </div>
+
+    <div class="brand">
+      <img
+        class="brand-logo"
+        src="logo.webp"
+        alt="Logo Kriyative"
+        width="200"
+        height="42"
+        decoding="async">
+      <span class="brand-wordmark">Kriyative</span>
+    </div>
+
+    <div class="form-wrap">
+      <div class="form-inner">
+
+        <h1 id="page-title">Selamat datang <em>Kembali!</em></h1>
+        <p class="lede">Masuk untuk mulai berkarya...</p>
+
+        <form id="login-form" novalidate>
+
+          <div class="field">
+            <label for="email">Alamat Email</label>
+            <input
+              class="input"
+              id="email"
+              name="email"
+              type="email"
+              inputmode="email"
+              autocomplete="email"
+              spellcheck="false"
+              placeholder="nama@perusahaan.com"
+              aria-describedby="email-error">
+            <p class="field-error" id="email-error" role="alert" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="password">Kata Sandi</label>
+            <!-- Menambahkan class 'input-shell' sebagai wadah ikon -->
+            <div class="input-shell" id="password-wrapper">
+              <input
+                class="input"
+                id="password"
+                name="password"
+                type="password"
+                autocomplete="current-password"
+                placeholder="Masukkan kata sandi"
+                aria-describedby="password-error">
+              <!-- Tombol toggle diubah menjadi ikon SVG -->
+              <button
+                type="button"
+                class="toggle"
+                id="toggle-password"
+                aria-controls="password"
+                aria-label="Tampilkan kata sandi">
+                
+                <!-- Ikon Mata Terbuka -->
+                <svg class="icon-eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                
+                <!-- Ikon Mata Dicoret (Sembunyikan) -->
+                <svg class="icon-eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                  <line x1="1" y1="1" x2="23" y2="23"></line>
+                </svg>
+                
+              </button>
+            </div>
+            <p class="field-error" id="password-error" role="alert" hidden></p>
+          </div>
+
+          <div class="row">
+            <label class="checkbox" for="remember">
+              <input type="checkbox" id="remember" name="remember">
+              <span class="checkbox-box" aria-hidden="true">
+                <svg viewBox="0 0 12 12" focusable="false">
+                  <path d="M2.2 6.2 4.8 8.8 9.8 3.4"
+                        fill="none" stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span class="checkbox-label">Ingat saya</span>
+            </label>
+
+            <a class="link" href="#" id="forgot-password">Lupa kata sandi?</a>
+          </div>
+
+          <button class="btn-primary" type="submit" id="submit-btn">
+            <span class="btn-label">Masuk</span>
+            <span class="spinner" aria-hidden="true"></span>
+          </button>
+
+          <p class="status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <!-- REVISI: link "Buat akun" sekarang mengarah ke register.html -->
+        <p class="signup">Belum punya akun? <a href="register.html" id="create-account">Buat akun</a></p>
+
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ============================ PANE VISUAL DESKTOP ============================ -->
+  <section class="pane pane--visual" id="visual-pane" aria-label="Kriya Kriyative">
+
+    <div class="slideshow" id="slideshow-desktop" aria-hidden="true">
+      <img class="slide" src="gambarlogin1.png" alt="">
+      <img class="slide" src="gambarlogin2.png" alt="">
+      <img class="slide" src="gambarlogin3.png" alt="">
+    </div>
+
+    <div class="visual-caption">
+      <p class="caption-title">Dari terbuang menjadi <em>Peluang</em></p>
+      <p class="caption-sub">Upcycled, Upscaled, Uniquely Yours</p>
+    </div>
+  </section>
+
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  var form        = document.getElementById('login-form');
+  var emailInput  = document.getElementById('email');
+  var passInput   = document.getElementById('password');
+  var emailError  = document.getElementById('email-error');
+  var passError   = document.getElementById('password-error');
+  var toggleBtn   = document.getElementById('toggle-password');
+  var passWrapper = document.getElementById('password-wrapper');
+  var submitBtn   = document.getElementById('submit-btn');
+  var btnLabel    = submitBtn.querySelector('.btn-label');
+  var statusEl    = document.getElementById('form-status');
+  var forgotLink  = document.getElementById('forgot-password');
+  var formPane    = document.getElementById('form-pane');
+  var visualPane  = document.getElementById('visual-pane');
+
+  var SLIDE_INTERVAL = 5500;
+  var TRANSITION_MS  = 1400;
+
+  function initSlideshow(root) {
+    if (!root) return null;
+    var slides = Array.prototype.slice.call(root.querySelectorAll('.slide'));
+    if (slides.length < 2) return null;
+
+    var current = 0;
+    var timer   = null;
+    var locked  = false;
+
+    slides.forEach(function (slide, i) {
+      slide.classList.remove('is-active', 'is-leaving', 'is-next');
+      if (i === 0) {
+        slide.classList.add('is-active');
+      } else {
+        slide.classList.add('is-next');
+      }
+    });
+
+    function goTo(nextIndex) {
+      if (locked || nextIndex === current) return;
+      locked = true;
+
+      var prevSlide = slides[current];
+      var nextSlide = slides[nextIndex];
+
+      nextSlide.classList.remove('is-leaving', 'is-active');
+      nextSlide.classList.add('is-next');
+      void nextSlide.offsetWidth;
+
+      prevSlide.classList.remove('is-active');
+      prevSlide.classList.add('is-leaving');
+
+      nextSlide.classList.remove('is-next');
+      nextSlide.classList.add('is-active');
+
+      current = nextIndex;
+
+      window.setTimeout(function () {
+        prevSlide.classList.remove('is-leaving');
+        prevSlide.classList.add('is-next');
+        void prevSlide.offsetWidth;
+        locked = false;
+      }, TRANSITION_MS);
+    }
+
+    function next() {
+      goTo((current + 1) % slides.length);
+    }
+
+    function start() {
+      stop();
+      timer = window.setInterval(next, SLIDE_INTERVAL);
+    }
+
+    function stop() {
+      if (timer) {
+        window.clearInterval(timer);
+        timer = null;
+      }
+    }
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) { stop(); } else { start(); }
+    });
+
+    start();
+    return { start: start, stop: stop, goTo: goTo };
+  }
+
+  var desktopSlideshow = initSlideshow(document.getElementById('slideshow-desktop'));
+  var mobileSlideshow  = initSlideshow(document.getElementById('slideshow-mobile'));
+
+  (function checkImages() {
+    var sources = ['gambarlogin1.png', 'gambarlogin2.png', 'gambarlogin3.png'];
+    var failed = 0;
+
+    sources.forEach(function (src) {
+      var probe = new Image();
+      probe.onerror = function () {
+        failed += 1;
+        if (failed === sources.length) {
+          if (formPane) formPane.classList.add('is-empty');
+          if (visualPane) visualPane.classList.add('is-empty');
+        }
+      };
+      probe.src = src;
+    });
+  })();
+
+  var EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/;
+
+  function showError(input, el, message) {
+    el.textContent = message;
+    el.hidden = false;
+    input.setAttribute('aria-invalid', 'true');
+  }
+
+  function clearError(input, el) {
+    el.textContent = '';
+    el.hidden = true;
+    input.removeAttribute('aria-invalid');
+  }
+
+  function validateEmail() {
+    var value = emailInput.value.trim();
+    if (!value) {
+      showError(emailInput, emailError, 'Silakan masukkan alamat email kamu.');
+      return false;
+    }
+    if (!EMAIL_PATTERN.test(value)) {
+      showError(emailInput, emailError, 'Silakan masukkan alamat email yang valid, contoh: nama@perusahaan.com.');
+      return false;
+    }
+    clearError(emailInput, emailError);
+    return true;
+  }
+
+  function validatePassword() {
+    if (!passInput.value) {
+      showError(passInput, passError, 'Silakan masukkan kata sandi kamu.');
+      return false;
+    }
+    clearError(passInput, passError);
+    return true;
+  }
+
+  emailInput.addEventListener('blur', validateEmail);
+  emailInput.addEventListener('input', function () {
+    if (emailInput.getAttribute('aria-invalid') === 'true') validateEmail();
+  });
+
+  passInput.addEventListener('input', function () {
+    if (passInput.getAttribute('aria-invalid') === 'true') validatePassword();
+  });
+
+  /* ---------- Toggle Password dengan Ikon ---------- */
+  toggleBtn.addEventListener('click', function () {
+    var isHidden = passInput.type === 'password';
+    passInput.type = isHidden ? 'text' : 'password';
+    
+    // Toggle class untuk merubah ikon mata via CSS
+    if (isHidden) {
+      passWrapper.classList.add('is-visible');
+      toggleBtn.setAttribute('aria-label', 'Sembunyikan kata sandi');
+    } else {
+      passWrapper.classList.remove('is-visible');
+      toggleBtn.setAttribute('aria-label', 'Tampilkan kata sandi');
+    }
+  });
+
+  var isSubmitting = false;
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    if (isSubmitting) return;
+
+    statusEl.textContent = '';
+
+    var emailValid = validateEmail();
+    var passValid  = validatePassword();
+
+    if (!emailValid || !passValid) {
+      (emailValid ? passInput : emailInput).focus();
+      return;
+    }
+
+    isSubmitting = true;
+    submitBtn.disabled = true;
+    submitBtn.classList.add('is-loading');
+    submitBtn.setAttribute('aria-busy', 'true');
+    btnLabel.textContent = 'Sedang masuk…';
+
+    window.setTimeout(function () {
+      isSubmitting = false;
+      submitBtn.disabled = false;
+      submitBtn.classList.remove('is-loading');
+      submitBtn.removeAttribute('aria-busy');
+      btnLabel.textContent = 'Masuk';
+      statusEl.textContent =
+        'Hanya prototipe — autentikasi belum terhubung ke sistem akun.';
+    }, 1400);
+  });
+
+  forgotLink.addEventListener('click', function (event) {
+    event.preventDefault();
+    statusEl.textContent = 'Pemulihan kata sandi belum tersedia di prototipe ini.';
+  });
+
+  /* REVISI: handler createLink yang memblokir navigasi dihapus.
+     Link "Buat akun" sekarang langsung menuju register.html via href. */
+
+})();
+</script>
+</body>
+</html>
